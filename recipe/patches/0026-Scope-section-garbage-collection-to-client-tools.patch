@@ -1,0 +1,46 @@
+From: conda-forge <conda-forge@users.noreply.github.com>
+Subject: Scope section garbage collection to client tools
+
+---
+ CMakeLists.txt                           |  4 ++++
+ client/CMakeLists.txt                    | 15 +++++++++++++++
+ client/migrate_keyring/CMakeLists.txt    |  6 ++++++
+ 3 files changed, 25 insertions(+)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -521,0 +522,4 @@
++
++IF(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++  ADD_COMPILE_OPTIONS(-ffunction-sections -fdata-sections)
++ENDIF()
+diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
+--- a/client/CMakeLists.txt
++++ b/client/CMakeLists.txt
+@@ -323,0 +324,15 @@
++
++IF(APPLE)
++  SET(_MYSQL_CLIENT_LINK_GC_OPTION "-Wl,-dead_strip")
++ELSEIF(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++  SET(_MYSQL_CLIENT_LINK_GC_OPTION "-Wl,--gc-sections")
++ENDIF()
++IF(_MYSQL_CLIENT_LINK_GC_OPTION)
++  FOREACH(_MYSQL_CLIENT_TARGET mysql mysqlcheck mysqldump mysqlimport mysqlshow mysqlbinlog
++      mysqladmin mysqlslap mysql_config_editor mysql_secure_installation)
++    IF(TARGET ${_MYSQL_CLIENT_TARGET})
++      TARGET_LINK_OPTIONS(${_MYSQL_CLIENT_TARGET} PRIVATE
++        "${_MYSQL_CLIENT_LINK_GC_OPTION}")
++    ENDIF()
++  ENDFOREACH()
++ENDIF()
+diff --git a/client/migrate_keyring/CMakeLists.txt b/client/migrate_keyring/CMakeLists.txt
+--- a/client/migrate_keyring/CMakeLists.txt
++++ b/client/migrate_keyring/CMakeLists.txt
+@@ -54,0 +55,6 @@
++
++IF(APPLE)
++  TARGET_LINK_OPTIONS(mysql_migrate_keyring PRIVATE -Wl,-dead_strip)
++ELSEIF(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++  TARGET_LINK_OPTIONS(mysql_migrate_keyring PRIVATE -Wl,--gc-sections)
++ENDIF()
