@@ -40,6 +40,7 @@ source:
       then:
         - patches/0025-Link-client-applications-to-shared-libmysqlclient.patch
         - patches/0026-Scope-section-garbage-collection-to-client-tools.patch
+    - patches/0027-Install-server-tools-in-server-component.patch
 
 build:
   number: 5
@@ -137,6 +138,30 @@ outputs:
     tests:
       - script:
           - mysqld --version
+          - if: unix
+            then: test -x ${PREFIX}/bin/myisam_ftdump
+          - if: unix
+            then: test -x ${PREFIX}/bin/myisamchk
+          - if: unix
+            then: test -x ${PREFIX}/bin/myisamlog
+          - if: unix
+            then: test -x ${PREFIX}/bin/myisampack
+          - if: unix
+            then: test -x ${PREFIX}/bin/mysql_secure_installation
+          - if: unix
+            then: test -x ${PREFIX}/bin/mysql_tzinfo_to_sql
+          - if: win
+            then: if not exist %LIBRARY_BIN%\myisam_ftdump.exe exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\myisamchk.exe exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\myisamlog.exe exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\myisampack.exe exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\mysql_secure_installation.exe exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\mysql_tzinfo_to_sql.exe exit 1
           - if: unix
             then: test -f ${PREFIX}/lib/plugin/mysql_no_login.so
           - if: win

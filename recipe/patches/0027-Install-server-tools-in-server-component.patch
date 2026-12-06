@@ -1,0 +1,18 @@
+From: conda-forge <conda-forge@users.noreply.github.com>
+Subject: Install server utilities in the Server component
+
+---
+ cmake/mysql_add_executable.cmake | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/cmake/mysql_add_executable.cmake b/cmake/mysql_add_executable.cmake
+--- a/cmake/mysql_add_executable.cmake
++++ b/cmake/mysql_add_executable.cmake
+@@ -284,5 +284,7 @@
+     IF(ARG_COMPONENT)
+       SET(COMP COMPONENT ${ARG_COMPONENT})
++    ELSEIF(target MATCHES "^(myisam_ftdump|myisamchk|myisamlog|myisampack|mysql_secure_installation|mysql_tzinfo_to_sql)$")
++      SET(COMP COMPONENT Server)
+     ELSE()
+       SET(COMP COMPONENT Client)
+     ENDIF()
