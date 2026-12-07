@@ -27,7 +27,7 @@ diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
 +ENDIF()
 +IF(_MYSQL_CLIENT_LINK_GC_OPTION)
 +  FOREACH(_MYSQL_CLIENT_TARGET mysql mysqlcheck mysqldump mysqlimport mysqlshow mysqlbinlog
-+      mysqladmin mysqlslap mysql_config_editor mysql_secure_installation)
++      mysqladmin mysqlslap mysql_config_editor)
 +    IF(TARGET ${_MYSQL_CLIENT_TARGET})
 +      TARGET_LINK_OPTIONS(${_MYSQL_CLIENT_TARGET} PRIVATE
 +        "${_MYSQL_CLIENT_LINK_GC_OPTION}")
